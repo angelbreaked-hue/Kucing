@@ -10,8 +10,10 @@ jobs:
         run: |
           mkdir -p app/src/main/res/raw
           ffmpeg -y -i Enjoykin* app/src/main/res/raw/sound.mp3
-          cat << 'EOF' > app/src/main/java/com/kucing/app/MainActivity.java
-          package com.kucing.app;
+          MAIN_JAVA=$(find app/src/main/java -name "MainActivity.java" | head -n 1)
+          PKG=$(grep -m 1 "^package " "$MAIN_JAVA")
+          cat << EOF > "$MAIN_JAVA"
+          $PKG
           import android.app.Activity;
           import android.media.MediaPlayer;
           import android.os.Bundle;
