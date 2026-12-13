@@ -9,7 +9,7 @@ jobs:
       - name: Add sound to resources
         run: |
           mkdir -p app/src/main/res/raw
-          cp *.mp3 app/src/main/res/raw/sound.mp3
+          ffmpeg -y -i Enjoykin* app/src/main/res/raw/sound.mp3
           cat << 'EOF' > app/src/main/java/com/kucing/app/MainActivity.java
           package com.kucing.app;
           import android.app.Activity;
