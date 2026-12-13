@@ -6,6 +6,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o Kucing_Android_Project.zip
+      - name: Add sound to resources
+        run: |
+          mkdir -p app/src/main/res/raw
+          cp *.mp3 app/src/main/res/raw/sound.mp3
+          cat << 'EOF' > app/src/main/java/com/kucing/app/MainActivity.java
+          package com.kucing.app;
+          import android.app.Activity;
+          import android.media.MediaPlayer;
+          import android.os.Bundle;
+          public class MainActivity extends Activity {
+              private MediaPlayer mp;
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  setContentView(R.layout.activity_main);
+                  mp = MediaPlayer.create(this, R.raw.sound);
+                  if (mp != null) {
+                      mp.setLooping(true);
+                      mp.start();
+                  }
+              }
+              @Override
+              protected void onDestroy() {
+                  if (mp != null) {
+                      mp.release();
+                  }
+                  super.onDestroy();
+              }
+          }
+          EOF
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
