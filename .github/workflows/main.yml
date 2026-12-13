@@ -9,11 +9,11 @@ jobs:
       - name: Add sound to resources
         run: |
           mkdir -p app/src/main/res/raw
-          ffmpeg -y -i Enjoykin* app/src/main/res/raw/sound.mp3
-          MAIN_JAVA=$(find app/src/main/java -name "MainActivity.java" | head -n 1)
-          PKG=$(grep -m 1 "^package " "$MAIN_JAVA")
-          cat << EOF > "$MAIN_JAVA"
-          $PKG
+          cp Enjoykin* app/src/main/res/raw/sound.mp3
+          MAIN_FILE=$(find app/src/main -name "MainActivity.*" | head -n 1)
+          PKG=$(grep -m 1 "^package " "$MAIN_FILE" | tr -d ';')
+          cat << EOF > "$MAIN_FILE"
+          $PKG;
           import android.app.Activity;
           import android.media.MediaPlayer;
           import android.os.Bundle;
